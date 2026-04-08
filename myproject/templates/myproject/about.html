@@ -1,0 +1,29 @@
+{% extends 'myproject/base.html' %}
+
+{% block title %}About Me{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body p-5">
+        <h1 class="display-5 mb-4">Tentang Saya</h1>
+        <p class="lead">
+            Halo! Nama saya **[Az]**. Saya adalah seorang pengembang yang sedang belajar Django.
+        </p>
+        <hr>
+        <p>
+            Website ini adalah proyek portofolio pertama saya yang dibangun menggunakan:
+        </p>
+        <ul>
+            <li><strong>Django 5.0</strong> sebagai Backend</li>
+            <li><strong>SQLite</strong> sebagai Database</li>
+            <li><strong>Bootstrap 5</strong> untuk Tampilan</li>
+        </ul>
+        <p>
+            Tujuan saya membuat blog ini adalah untuk mendokumentasikan perjalanan belajar saya dan berbagi proyek-proyek menarik yang saya kerjakan.
+        </p>
+        <div class="mt-4">
+            <a href="mailto:emailkamu@example.com" class="btn btn-primary">Hubungi Saya</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

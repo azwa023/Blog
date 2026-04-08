@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Blog Saya{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.0/dist/lux/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'post_list' %}">My Portfolio</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="{% url 'post_list' %}">Blog</a>
+                <a class="nav-link" href="{% url 'about' %}">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    Tulisan Terbaru
+                </div>
+                <ul class="list-group list-group-flush">
+                    {% for recent in recent_posts %}
+                    <li class="list-group-item">
+                        <a href="{% url 'post_detail' recent.slug %}" class="text-decoration-none text-dark small">
+                            {{ recent.title }}
+                        </a>
+                        <br><small class="text-muted">{{ recent.created_at|date:"d M" }}</small>
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item">Belum ada tulisan.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Ikuti Saya</h5>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-outline-dark btn-sm">GitHub</a>
+                        <a href="#" class="btn btn-outline-info btn-sm">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

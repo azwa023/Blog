@@ -1,0 +1,19 @@
+{% extends 'myproject/base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+    <article>
+        <h1 class="display-4">{{ post.title }}</h1>
+        <p class="text-muted border-bottom pb-3">
+            Dipublikasikan pada {{ post.created_at|date:"d F Y" }} oleh <strong>{{ post.author }}</strong>
+        </p>
+        <div class="mt-4 lead" style="line-height: 1.8;">
+            {{ post.body|linebreaks }}
+        </div>
+        
+        <div class="mt-5">
+            <a href="{% url 'post_list' %}" class="btn btn-outline-secondary">&larr; Kembali ke Daftar</a>
+        </div>
+    </article>
+{% endblock %}

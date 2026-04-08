@@ -1,0 +1,24 @@
+{% extends 'myproject/base.html' %}
+
+{% block title %}Daftar Artikel{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Daftar Tulisan</h1>
+
+    {% for post in posts %}
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title">
+                    <a href="{% url 'post_detail' post.slug %}" class="text-decoration-none text-dark">{{ post.title }}</a>
+                </h2>
+                <h6 class="card-subtitle mb-2 text-muted">
+                    Oleh {{ post.author }} | {{ post.created_at|date:"d M Y" }}
+                </h6>
+                <p class="card-text">{{ post.body|truncatewords:30 }}</p>
+                <a href="{% url 'post_detail' post.slug %}" class="btn btn-primary btn-sm">Baca Selengkapnya</a>
+            </div>
+        </div>
+    {% empty %}
+        <div class="alert alert-info">Belum ada postingan.</div>
+    {% endfor %}
+{% endblock %}
